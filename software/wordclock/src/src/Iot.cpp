@@ -639,6 +639,10 @@ void Iot::handleFirmwarePage_()
     }
   }
 
+  RgbColor c = display_->getColor();
+  char hexColor[8];
+  snprintf(hexColor, sizeof(hexColor), "#%02x%02x%02x", c.R, c.G, c.B);
+
   String page = "<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"UTF-8\">";
   page += "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1, user-scalable=no\"/>";
   page += "<title>WordClock Firmware Update</title>";
@@ -647,8 +651,8 @@ void Iot::handleFirmwarePage_()
   page += "<style>";
   page += "body { text-align: center; font-family: verdana; background: #121212; color: #fff; margin: 0; padding: 20px; }";
   page += ".container { display: inline-block; min-width: 280px; max-width: 480px; width: 100%; text-align: center; margin: 0 auto; }";
-  page += ".logoContainer { display: flex; justify-content: center; align-items: center; background: transparent; margin: 20px auto 30px auto; width: 100%; }";
-  page += ".logo { display: block; width: 140px; max-width: 140px; height: auto; margin: 0 auto; mix-blend-mode: normal; box-shadow: 0px 0px 18px 2px #ffffff7d; border-radius: 4px; }";
+  page += ".logoContainer { display: inline-block; background: " + String(hexColor) + "; margin: 20px auto 30px auto; padding: 0; box-shadow: 0px 0px 15px 1px #ffffff7d; }";
+  page += ".logo { display: block; width: 80vw; max-width: 160px; height: auto; mix-blend-mode: multiply; }";
   page += ".card { background: #222; border-radius: 8px; padding: 20px; margin-top: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.3); text-align: left; }";
   page += ".info-box { background: #1a1a1a; border-left: 4px solid #16A1E7; padding: 12px; margin-bottom: 20px; border-radius: 4px; font-size: 0.9em; }";
   page += ".info-box p { margin: 6px 0; }";
